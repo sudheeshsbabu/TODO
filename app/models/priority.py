@@ -2,6 +2,7 @@ from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.todo import Todo
 
 class Priority(Base):
     __tablename__ = "priorities"
@@ -10,7 +11,12 @@ class Priority(Base):
     name: Mapped[str] = mapped_column(
         String(100), 
         nullable=False,
-        unqiue=True,
+        unique=True,
         index=True
     )
     sort_order: Mapped[int] = mapped_column(nullable=False, default=0)
+    todos: Mapped[list["Todo"]] = relationship(
+        "Todo", 
+        back_populates="priority",
+        lazy="selectin"
+    )

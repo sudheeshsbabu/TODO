@@ -31,11 +31,6 @@ class Todo(Base):
         nullable=True,
         index=True
     )
-    is_completed: Mapped[bool] = mapped_column(
-        Boolean, 
-        nullable=False, 
-        default=false()
-    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), 
         nullable=False, 
@@ -64,6 +59,6 @@ class Todo(Base):
     )
     status: Mapped["TodoStatus"] = relationship(
         "TodoStatus", 
-        back_populates="todo_statuses",
+        back_populates="todos",
         lazy="selectin"
     )

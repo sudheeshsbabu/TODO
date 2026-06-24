@@ -30,8 +30,7 @@ class PriorityRepository:
         """Create a new priority."""
         priority = Priority(name=name, sort_order=sort_order)
         self._session.add(priority)
-        self._session.commit()
-        self._session.refresh(priority)
+        self._session.flush()
         return priority
 
     def update(
@@ -42,11 +41,10 @@ class PriorityRepository:
         """Update an existing priority."""
         for key, value in changes.items():
             setattr(priority, key, value)
-        self._session.commit()
-        self._session.refresh(priority)
+        self._session.flush()
         return priority
     
     def delete(self, priority: Priority) -> None:
         """Delete a priority."""
         self._session.delete(priority)
-        self._session.commit()
+        self._session.flush()

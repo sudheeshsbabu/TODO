@@ -12,7 +12,6 @@ class TodoStatusRepository:
     def list_all(self) -> list[TodoStatus]:
         """List all todo statuses."""
         statement = select(TodoStatus).order_by(
-            TodoStatus.sort_order,
             TodoStatus.name
         )
         return list(self._session.execute(statement).scalars().all())
@@ -30,8 +29,7 @@ class TodoStatusRepository:
         """Create a new todo status."""
         todo_status = TodoStatus(name=name)
         self._session.add(todo_status)
-        self._session.commit()
-        self._session.refresh(todo_status)
+        self._session.flush()
         return todo_status
 
     def update(
@@ -42,11 +40,10 @@ class TodoStatusRepository:
         """Update an existing todo status."""
         for key, value in changes.items():
             setattr(todo_status, key, value)
-        self._session.commit()
-        self._session.refresh(todo_status)
+        self._session.flush()
         return todo_status
 
     def delete(self, todo_status: TodoStatus) -> None:
         """Delete a todo status."""
         self._session.delete(todo_status)
-        self._session.commit()
+        self._session.flush()

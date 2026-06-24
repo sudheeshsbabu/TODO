@@ -39,8 +39,7 @@ class TodoRepository:
             status_id=status_id
         )
         self._session.add(todo)
-        self._session.commit()
-        self._session.refresh(todo)
+        self._session.flush()
         return todo
 
     def update(
@@ -51,11 +50,10 @@ class TodoRepository:
         """Update an existing todo."""
         for key, value in changes.items():
             setattr(todo, key, value)
-        self._session.commit()
-        self._session.refresh(todo)
+        self._session.flush()
         return todo
     
     def delete(self, todo: Todo) -> None:
         """Delete a todo."""
         self._session.delete(todo)
-        self._session.commit()
+        self._session.flush()
