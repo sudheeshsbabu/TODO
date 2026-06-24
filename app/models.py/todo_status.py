@@ -13,4 +13,3 @@ class TodoStatus(Base):
         unqiue=True,
         index=True
     )
-    sort_order: Mapped[int] = mapped_column(nullable=False, default=0)
