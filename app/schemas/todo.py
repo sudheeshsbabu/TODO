@@ -8,6 +8,7 @@ from app.schemas.todo_status import TodoStatusResponse
 class TodoCreate(BaseModel):
     title: str = Field(min_length=1, max_length=255, description="Title of the todo")
     description: str | None = Field(default=None, description="Description of the todo")
+    due_date: datetime | None = Field(default=None, description="Due date of the todo")
     priority_id: int | None = Field(gt=0, description="ID of the priority")
     status_id: int | None = Field(gt=0, description="ID of the todo status")
 

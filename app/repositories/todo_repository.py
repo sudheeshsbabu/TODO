@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from datetime import datetime
 from typing import Any, Optional
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -28,7 +29,7 @@ class TodoRepository:
         ).where(Todo.id == todo_id)
         return self._session.execute(statement).scalar_one_or_none()
     
-    def create(self, title: str, description: Optional[str], due_date: Optional[str], priority_id: int, status_id: int) -> Todo:
+    def create(self, title: str, description: Optional[str], due_date: Optional[datetime], priority_id: int, status_id: int) -> Todo:
         """Create a new todo."""
         todo = Todo(
             title=title,
