@@ -11,13 +11,22 @@ class TodoStatusBase(BaseModel):
         """Validator to ensure the name is not empty."""
         if not value.strip():
             raise ValueError("Name must not be empty")
-        return value
+        return value.strip().lower()
     
 class TodoStatusCreate(TodoStatusBase):
     pass
 
-class TodoStatusUpdate(TodoStatusBase):
-    pass
+class TodoStatusUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=50)
+
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_empty(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not value.strip():
+            raise ValueError("Name must not be empty")
+        return value.strip().lower()
 
 class TodoStatusResponse(TodoStatusBase):
     """Schema for todo status response."""

@@ -1,8 +1,12 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
-from backend.app.models.todo import Todo
+
+if TYPE_CHECKING:
+    from app.models.todo import Todo
 
 class TodoStatus(Base):
     __tablename__ = "todo_statuses"
@@ -11,7 +15,7 @@ class TodoStatus(Base):
     name: Mapped[str] = mapped_column(
         String(100), 
         nullable=False,
-        unqiue=True,
+        unique=True,
         index=True
     )
     todos: Mapped[list["Todo"]] = relationship(

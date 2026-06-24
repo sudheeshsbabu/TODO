@@ -1,12 +1,10 @@
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 from sqlalchemy import (
-    Boolean,
     DateTime,
     ForeignKey,
     String,
-    Text,
-    false
+    Text
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -44,7 +42,7 @@ class Todo(Base):
     )
     priority_id: Mapped[int] = mapped_column(
         ForeignKey("priorities.id",  ondelete="RESTRICT"), 
-        nullable=True,
+        nullable=False,
         index=True
     )
     priority: Mapped["Priority"] = relationship(
@@ -54,7 +52,7 @@ class Todo(Base):
     )
     status_id: Mapped[int] = mapped_column(
         ForeignKey("todo_statuses.id",  ondelete="RESTRICT"), 
-        nullable=True,
+        nullable=False,
         index=True
     )
     status: Mapped["TodoStatus"] = relationship(

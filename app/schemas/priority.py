@@ -12,13 +12,23 @@ class PriorityBase(BaseModel):
         """Validator to ensure the name is not empty."""
         if not value.strip():
             raise ValueError("Name must not be empty")
-        return value
+        return value.strip().lower()
     
 class PriorityCreate(PriorityBase):
     pass
 
-class PriorityUpdate(PriorityBase):
-    pass
+class PriorityUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=50)
+    sort_order: int | None = Field(default=None, ge=0)
+
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_empty(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not value.strip():
+            raise ValueError("Name must not be empty")
+        return value.strip().lower()
 
 class PriorityResponse(PriorityBase):
     """Schema for priority response."""
